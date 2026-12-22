@@ -52,25 +52,6 @@ jobs:
       - name: Build
         run: pnpm build
 
-  rust:
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Libraries of Tauri
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y libwebkit2gtk-4.1-dev librsvg2-dev
-
-      - name: Tests
-        run: |
-          rustup update stable
-          cargo fmt --check
-          cargo clippy --all-targets -- -D warnings
-          cargo test
-
   shellcheck:
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -83,7 +64,7 @@ jobs:
 
   # The release tag of this commit, when it has one.
   tag:
-    needs: [js, rust, shellcheck]
+    needs: [js, shellcheck]
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
 

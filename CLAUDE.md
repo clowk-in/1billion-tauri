@@ -28,7 +28,8 @@ make test lint build
 ```
 
 The example in a simulator and in an emulator, with the tests of `1billion-swift` and `1billion-kotlin`: `CONTRIBUTING.md`, "Set up". Run it after each change of
-the native side: the CI does not build it on a push. `ios.yml` does it, by hand only.
+the native side: the CI does not build it on a push. `ios.yml` does it, by hand only. `rust.yml` runs only when the
+Rust side changes, and no release waits for it: run `make test lint` before a release.
 
 ## Rules
 
