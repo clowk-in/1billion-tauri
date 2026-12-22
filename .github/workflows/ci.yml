@@ -71,29 +71,6 @@ jobs:
           cargo clippy --all-targets -- -D warnings
           cargo test
 
-  # The example for a simulator: it is the only build that has the Swift side.
-  ios:
-    runs-on: macos-latest
-    timeout-minutes: 30
-
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: pnpm/action-setup@v4
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          cache: pnpm
-
-      - name: Build
-        run: |
-          rustup target add aarch64-apple-ios-sim
-          brew install xcodegen
-          pnpm install --frozen-lockfile
-          cd example
-          npx --yes @tauri-apps/cli@2 ios build --debug --target aarch64-sim --ci
-
   shellcheck:
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -106,7 +83,7 @@ jobs:
 
   # The release tag of this commit, when it has one.
   tag:
-    needs: [js, rust, ios, shellcheck]
+    needs: [js, rust, shellcheck]
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
 

@@ -1,0 +1,34 @@
+name: iOS
+
+# The example for a simulator: the only build that has the Swift side. It needs a macOS runner, which can wait a
+# long time in the queue, so it runs by hand only (gh workflow run ios.yml) and no release waits for it. The
+# normal place for this test is a Mac: CONTRIBUTING.md, "Set up".
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ios:
+    runs-on: macos-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Build
+        run: |
+          rustup target add aarch64-apple-ios-sim
+          brew install xcodegen
+          pnpm install --frozen-lockfile
+          cd example
+          npx --yes @tauri-apps/cli@2 ios build --debug --target aarch64-sim --ci

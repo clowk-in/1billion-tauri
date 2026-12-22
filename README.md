@@ -68,6 +68,30 @@ entitlements:
 Turn on **Push Notifications** for the App ID in the Apple Developer site too. Xcode changes `development` to
 `production` when it signs for TestFlight and the App Store.
 
+## Ask for the permission
+
+`register()` asks by itself, so most apps need nothing more. To show a screen of your own first, look at the answer and
+ask when you want:
+
+```ts
+import { permission, requestPermission } from '@clowk/1billion-tauri'
+
+switch (await permission()) {
+  case 'prompt':
+    // Nobody asked yet. Say why a push is useful, then ask:
+    await requestPermission()
+    break
+  case 'denied':
+    // The system does not ask again: only the settings of the phone change it.
+    break
+  case 'granted':
+  case 'unsupported': // a desktop
+    break
+}
+```
+
+`requestPermission()` only asks. To get the token, call `register()`.
+
 ## Register the device
 
 Say first why a push is useful, and call `register` after a tap of the person: the system asks one time only.

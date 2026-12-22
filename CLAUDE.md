@@ -27,7 +27,7 @@ make test lint build
 ```
 
 The example in a simulator, with the UI tests of `1billion-swift`: `CONTRIBUTING.md`, "Set up". Run it after each change of
-the native side.
+the native side: the CI does not build it on a push. `ios.yml` does it, by hand only.
 
 ## Rules
 
