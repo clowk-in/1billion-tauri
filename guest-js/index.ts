@@ -1,6 +1,6 @@
 import { addPluginListener, invoke } from "@tauri-apps/api/core"
 
-export const VERSION = "0.0.0"
+export const VERSION = "0.1.0"
 
 /** What the person decided about notifications. `unsupported`: a desktop has no push here. */
 export type Permission = "granted" | "denied" | "prompt" | "unsupported"

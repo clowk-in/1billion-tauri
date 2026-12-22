@@ -1,6 +1,6 @@
 {
   "name": "@clowk/1billion-tauri",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Push notifications with 1billion in a Tauri app, for iOS and Android",
   "license": "MIT",
   "repository": {

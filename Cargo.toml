@@ -1,6 +1,6 @@
 [package]
 name = "tauri-plugin-onebillion"
-version = "0.0.0"
+version = "0.1.0"
 description = "Push notifications with 1billion in a Tauri app: permission, device token, pushes and taps"
 authors = ["Clowk"]
 edition = "2021"
