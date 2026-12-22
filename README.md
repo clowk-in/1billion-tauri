@@ -35,9 +35,17 @@ tap, also the tap that opened the app.
 
 ## Install
 
+The Rust side comes from GitHub, with no account and no token. In `src-tauri/Cargo.toml`:
+
+```toml
+[dependencies]
+tauri-plugin-onebillion = { git = "https://github.com/clowk-in/1billion-tauri", tag = "v0.1.0" }
+```
+
+`cargo update` does not change the tag: to update, write the new one. The page side comes from npm, with the same version:
+
 ```bash
-pnpm add @clowk/1billion-tauri
-cd src-tauri && cargo add tauri-plugin-onebillion
+pnpm add @clowk/1billion-tauri@0.1.0
 ```
 
 Add the plugin in `src-tauri/src/lib.rs`:

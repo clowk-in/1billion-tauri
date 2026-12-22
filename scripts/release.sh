@@ -55,7 +55,7 @@ fail() {
 VERSION_FILES="package.json guest-js/index.ts Cargo.toml"
 
 cleanup() {
-  for file in CHANGELOG.md $VERSION_FILES; do
+  for file in CHANGELOG.md README.md $VERSION_FILES; do
     rm -f "$file.tmp"
   done
 }
@@ -167,11 +167,15 @@ for file in $VERSION_FILES; do
   mv "$file.tmp" "$file"
 done
 
+# The README says which tag and which version to install.
+sed -E "s/(1billion-tauri\", tag = \"v|@clowk\/1billion-tauri@)[0-9]+\.[0-9]+\.[0-9]+/\1$next/" README.md > README.md.tmp
+mv README.md.tmp README.md
+
 git --no-pager diff --stat
 
 # VERSION_FILES is a list of paths: split it on purpose.
 # shellcheck disable=SC2086
-git add CHANGELOG.md $VERSION_FILES
+git add CHANGELOG.md README.md $VERSION_FILES
 git commit --quiet -m "release: $next"
 git tag "v$next"
 
