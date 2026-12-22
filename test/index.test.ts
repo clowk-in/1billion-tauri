@@ -34,12 +34,21 @@ test("the calls go to the plugin, and a no of the person is null", async () => {
 })
 
 test("the errors have a code", async () => {
-  for (const [answer, code] of [["unsupported", "unsupported"], ["no network", "failed"]]) {
+  const cases: [unknown, string, RegExp][] = [
+    ["unsupported", "unsupported", /only on iOS and Android/],
+    ["no network", "failed", /^no network$/],
+    // The native side of a phone gives an object.
+    [{ message: "no token" }, "failed", /^no token$/],
+  ]
+
+  for (const [answer, code, message] of cases) {
     mockIPC(() => {
       throw answer
     })
 
-    await assert.rejects(register(), (error: PushError) => error instanceof PushError && error.code === code)
+    await assert.rejects(register(), (error: PushError) => {
+      return error instanceof PushError && error.code === code && message.test(error.message)
+    })
   }
 })
 

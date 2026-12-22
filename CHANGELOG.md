@@ -7,7 +7,7 @@ and the versions follow [Semantic Versioning](https://semver.org).
 
 ### Added
 
-- `permission`, `requestPermission`, `register`, `unregister`, `onReceived` and `onTapped`, on iOS.
+- `permission`, `requestPermission`, `register`, `unregister`, `onReceived` and `onTapped`, on iOS and Android.
 - On a desktop, each call answers `unsupported`.
 
 [Unreleased]: https://github.com/clowk-in/1billion-tauri/commits/main

@@ -8,7 +8,7 @@ rust-version = "1.77.2"
 license = "MIT"
 repository = "https://github.com/clowk-in/1billion-tauri"
 links = "tauri-plugin-onebillion"
-include = ["/src", "/ios/Sources", "/ios/Package.swift", "/android", "!/android/build", "!/android/.gradle", "/permissions", "/build.rs", "/LICENSE", "/README.md"]
+include = ["/src", "/ios/Sources", "/ios/Package.swift", "/android", "!/android/build", "!/android/.gradle", "!/android/.tauri", "/permissions", "/build.rs", "/LICENSE", "/README.md"]
 
 [dependencies]
 tauri = { version = "2", default-features = false }

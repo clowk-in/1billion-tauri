@@ -26,10 +26,10 @@ tap, also the tap that opened the app.
 | System | |
 |---|---|
 | iOS 14 or newer | yes, with [1billion-swift](https://github.com/clowk-in/1billion-swift) |
-| Android | not yet: it comes with `1billion-kotlin` |
+| Android 7 or newer | yes, with [1billion-kotlin](https://github.com/clowk-in/1billion-kotlin) |
 | macOS, Windows, Linux | each call answers `unsupported`, so one page works on all |
 
-- **No code in the `AppDelegate`, and no Firebase on iOS.**
+- **No code in the `AppDelegate` or in `MainActivity`, and no Firebase on iOS.**
 - **It never talks to 1billion.** The API key stays in your backend, and your backend registers the token.
 - **A "no" of the person is an answer**, not an error.
 
@@ -68,6 +68,30 @@ entitlements:
 Turn on **Push Notifications** for the App ID in the Apple Developer site too. Xcode changes `development` to
 `production` when it signs for TestFlight and the App Store.
 
+### Android
+
+In the [Firebase console](https://console.firebase.google.com), make a project and add your app, with the `identifier` of
+`tauri.conf.json`. Put its `google-services.json` in `src-tauri/gen/android/app/`. Then add the plugin of Google, in
+`src-tauri/gen/android/build.gradle.kts`:
+
+```kotlin
+dependencies {
+    classpath("com.google.gms:google-services:4.6.0")
+}
+```
+
+And in `src-tauri/gen/android/app/build.gradle.kts`:
+
+```kotlin
+plugins {
+    id("com.google.gms.google-services")
+}
+```
+
+The service account of the same project goes in the console of 1billion: your app, card **Push**, **Android**. For the
+icon of a push and the name of its channel, see
+[1billion-kotlin](https://github.com/clowk-in/1billion-kotlin#the-look-of-a-push).
+
 ## Ask for the permission
 
 `register()` asks by itself, so most apps need nothing more. To show a screen of your own first, look at the answer and
@@ -94,7 +118,7 @@ switch (await permission()) {
 
 ## Register the device
 
-Say first why a push is useful, and call `register` after a tap of the person: the system asks one time only.
+Say first why a push is useful, and call `register` after a tap of the person: iOS asks one time only, and Android two.
 
 ```ts
 import { register } from '@clowk/1billion-tauri'
@@ -113,7 +137,8 @@ curl https://api.1billion.clowk.in/push/devices \
   -d '{"user_id": "user_42", "platform": "ios", "token": "<device.token>", "sandbox": true}'
 ```
 
-`sandbox` is true for a build from Xcode, and false for TestFlight and the App Store. Send it always.
+Send `device.platform` and `device.sandbox` as they come. `sandbox` is true only for an iOS build from Xcode, and false for
+TestFlight, the App Store and Android.
 
 A token can change. So call `register` at each start too, when `permission()` is `granted`. It asks nothing then.
 
@@ -149,6 +174,8 @@ An error is a `PushError` with a `code`: `unsupported` or `failed`.
 
 - **`tauri-plugin-notification`** sets itself as the only listener of the notifications of iOS. If you use both, add
   ours after it.
+- **A tap comes from outside your app.** On Android, another app can open yours with false data. Use `data` to choose a
+  screen, never to do an action by itself.
 - **A simulator** of a Mac with Apple silicon gives a real token.
 
 ## License

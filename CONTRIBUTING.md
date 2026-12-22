@@ -31,6 +31,16 @@ xcrun simctl install booted example/src-tauri/gen/apple/build/arm64-sim/Example.
 (cd ../1billion-swift && BUNDLE_ID=in.clowk.onebillion.tauri scripts/simulator.sh)
 ```
 
+And in an Android emulator, with the tests of [1billion-kotlin](https://github.com/clowk-in/1billion-kotlin). It needs no
+Firebase project, but it needs `ANDROID_HOME`, `NDK_HOME` and a JDK 21:
+
+```bash
+(cd ../1billion-kotlin && ./gradlew :push:publishToMavenLocal)
+(cd example && cargo tauri android build --debug --apk --target aarch64)
+adb install -r example/src-tauri/gen/android/app/build/outputs/apk/universal/debug/app-universal-debug.apk
+(cd ../1billion-kotlin && APP=in.clowk.onebillion.tauri scripts/emulator.sh)
+```
+
 ## Rules
 
 - **Test first.** Write the failing test, then the code.

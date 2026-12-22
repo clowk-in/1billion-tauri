@@ -4,7 +4,7 @@ const show = (id: string, text: string) => {
   document.getElementById(id)!.textContent = text
 }
 
-const text = ({ title, data }: Notification) => `${title} ${JSON.stringify(data)}`
+const text = ({ title, body, data }: Notification) => `${title} ${body} ${JSON.stringify(data)}`
 
 const button = document.getElementById("register")!
 

@@ -35,6 +35,9 @@ pub fn init<R: Runtime>() -> TauriPlugin<R> {
             #[cfg(target_os = "ios")]
             _api.register_ios_plugin(init_plugin_onebillion)?;
 
+            #[cfg(target_os = "android")]
+            _api.register_android_plugin("clowk.onebillion.tauri", "OneBillionPlugin")?;
+
             Ok(())
         })
         .build()

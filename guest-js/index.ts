@@ -82,6 +82,13 @@ async function call<T>(command: string, args?: Record<string, unknown>): Promise
   } catch (error) {
     if (error === "unsupported") throw new PushError("unsupported", "push works only on iOS and Android", { cause: error })
 
-    throw new PushError("failed", error instanceof Error ? error.message : String(error), { cause: error })
+    throw new PushError("failed", reason(error), { cause: error })
   }
+}
+
+/** The native side of a phone gives an object with a message, and Rust gives a text. */
+function reason(error: unknown): string {
+  if (typeof error === "object" && error !== null && "message" in error) return String(error.message)
+
+  return String(error)
 }
