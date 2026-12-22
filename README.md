@@ -1,0 +1,132 @@
+<p align="center">
+  <a href="https://1billion.clowk.in">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/clowk-in/1billion-tauri/main/.github/assets/logo-white.svg">
+      <img src="https://raw.githubusercontent.com/clowk-in/1billion-tauri/main/.github/assets/logo-color.svg" alt="1billion" height="64">
+    </picture>
+  </a>
+</p>
+
+<p align="center">
+  <b>Push notifications in a Tauri app, with 1billion.</b><br>
+  The official Tauri 2 plugin.
+</p>
+
+<p align="center">
+  <a href="https://1billion.clowk.in"><b>Website</b></a> ·
+  <a href="https://app.1billion.clowk.in"><b>Console</b></a> ·
+  <a href="CHANGELOG.md"><b>Changelog</b></a>
+</p>
+
+> Push is in closed beta: it works only for the accounts that we turned on.
+
+It asks for the permission, gives the token of the device to your page, and tells it about each push and each
+tap, also the tap that opened the app.
+
+| System | |
+|---|---|
+| iOS 14 or newer | yes, with [1billion-swift](https://github.com/clowk-in/1billion-swift) |
+| Android | not yet: it comes with `1billion-kotlin` |
+| macOS, Windows, Linux | each call answers `unsupported`, so one page works on all |
+
+- **No code in the `AppDelegate`, and no Firebase on iOS.**
+- **It never talks to 1billion.** The API key stays in your backend, and your backend registers the token.
+- **A "no" of the person is an answer**, not an error.
+
+## Install
+
+```bash
+pnpm add @clowk/1billion-tauri
+cd src-tauri && cargo add tauri-plugin-onebillion
+```
+
+Add the plugin in `src-tauri/src/lib.rs`:
+
+```rust
+tauri::Builder::default()
+    .plugin(tauri_plugin_onebillion::init())
+```
+
+And its permission in `src-tauri/capabilities/default.json`:
+
+```json
+{ "permissions": ["core:default", "onebillion:default"] }
+```
+
+### iOS
+
+Add the entitlement in `src-tauri/gen/apple/project.yml`, so that a new project file keeps it, and in the
+`.entitlements` file beside it:
+
+```yaml
+entitlements:
+  path: my-app_iOS/my-app_iOS.entitlements
+  properties:
+    aps-environment: development
+```
+
+Turn on **Push Notifications** for the App ID in the Apple Developer site too. Xcode changes `development` to
+`production` when it signs for TestFlight and the App Store.
+
+## Register the device
+
+Say first why a push is useful, and call `register` after a tap of the person: the system asks one time only.
+
+```ts
+import { register } from '@clowk/1billion-tauri'
+
+const device = await register()
+
+if (device) await saveDevice(device) // token, platform and sandbox
+```
+
+Your backend knows who is signed in, and registers the device:
+
+```bash
+curl https://api.1billion.clowk.in/push/devices \
+  -H "Authorization: Bearer $ONEBILLION_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"user_id": "user_42", "platform": "ios", "token": "<device.token>", "sandbox": true}'
+```
+
+`sandbox` is true for a build from Xcode, and false for TestFlight and the App Store. Send it always.
+
+A token can change. So call `register` at each start too, when `permission()` is `granted`. It asks nothing then.
+
+## Pushes and taps
+
+```ts
+import { onReceived, onTapped } from '@clowk/1billion-tauri'
+
+await onReceived((push) => refreshBills())
+await onTapped((push) => router.push(`/bills/${push.data.bill_id}`))
+```
+
+Call `onTapped` when your router is ready: a tap from before waits for it. Each one gives a function that stops it.
+
+## Sign-out
+
+Ask your backend to call `DELETE /push/devices` with the token, and call `unregister()`. Without it, the next person in
+this phone can get a push of the one before.
+
+## All the calls
+
+| Call | What |
+|---|---|
+| `permission()` | `granted`, `denied`, `prompt` or `unsupported` |
+| `requestPermission()` | asks the person, and gives the same answers |
+| `register()` | asks when needed, and gives `{ token, platform, sandbox }` or `null` |
+| `unregister()` | this device stops to receive |
+| `onReceived(listener)`, `onTapped(listener)` | `{ title, body, data }` |
+
+An error is a `PushError` with a `code`: `unsupported` or `failed`.
+
+## Good to know
+
+- **`tauri-plugin-notification`** sets itself as the only listener of the notifications of iOS. If you use both, add
+  ours after it.
+- **A simulator** of a Mac with Apple silicon gives a real token.
+
+## License
+
+[MIT](LICENSE)

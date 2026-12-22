@@ -1,0 +1,11 @@
+node_modules
+dist
+target
+.tauri
+.DS_Store
+.build
+Cargo.lock
+!example/src-tauri/Cargo.lock
+ios/Package.resolved
+example/src-tauri/gen/schemas
+permissions/schemas

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>1billion push</title>
+    <style>
+      :root { color-scheme: light dark; font: 17px/1.4 system-ui; }
+      body { display: grid; align-content: center; gap: 16px; min-height: 100dvh; margin: 0; padding: 24px; box-sizing: border-box; }
+      button { min-height: 48px; font: inherit; }
+      p { margin: 0; overflow-wrap: anywhere; }
+    </style>
+  </head>
+  <body>
+    <button id="register" hidden>Register</button>
+
+    <p id="status">ready</p>
+    <p id="received"></p>
+    <p id="tapped"></p>
+
+    <script type="module" src="main.js"></script>
+  </body>
+</html>

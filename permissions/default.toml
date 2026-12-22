@@ -1,0 +1,13 @@
+"$schema" = "schemas/schema.json"
+
+[default]
+description = "All that push needs: the permission, the device and the events."
+permissions = [
+  "allow-permission",
+  "allow-request-permission",
+  "allow-register",
+  "allow-unregister",
+  "allow-listen",
+  "allow-register-listener",
+  "allow-remove-listener",
+]
