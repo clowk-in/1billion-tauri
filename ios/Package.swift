@@ -8,7 +8,7 @@ let package = Package(
     products: [.library(name: "tauri-plugin-onebillion", type: .static, targets: ["tauri-plugin-onebillion"])],
     dependencies: [
         .package(name: "Tauri", path: "../.tauri/tauri-api"),
-        .package(url: "https://github.com/clowk-in/1billion-swift", branch: "main"),
+        .package(url: "https://github.com/clowk-in/1billion-swift", from: "0.1.0"),
     ],
     targets: [
         .target(

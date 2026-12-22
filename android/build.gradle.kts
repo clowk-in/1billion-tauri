@@ -27,7 +27,7 @@ kotlin {
 }
 
 dependencies {
-    implementation("in.clowk:onebillion-push:0.0.0")
+    implementation("in.clowk:onebillion-push:0.1.0")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
     implementation(project(":tauri-android"))
 }
