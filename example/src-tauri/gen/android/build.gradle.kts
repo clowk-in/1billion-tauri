@@ -15,6 +15,7 @@ allprojects {
         mavenLocal {
             content { includeGroup("in.clowk") }
         }
+        maven("https://clowk-in.github.io/1billion-kotlin") { content { includeGroup("in.clowk") } }
         google()
         mavenCentral()
     }

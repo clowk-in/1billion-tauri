@@ -71,14 +71,24 @@ Turn on **Push Notifications** for the App ID in the Apple Developer site too. X
 ### Android
 
 In the [Firebase console](https://console.firebase.google.com), make a project and add your app, with the `identifier` of
-`tauri.conf.json`. Put its `google-services.json` in `src-tauri/gen/android/app/`. Then add the plugin of Google, in
-`src-tauri/gen/android/build.gradle.kts`:
+`tauri.conf.json`. Put its `google-services.json` in `src-tauri/gen/android/app/`. Then change `src-tauri/gen/android/build.gradle.kts`: add the plugin of Google, and the address of our Android library, which
+needs no account and no token:
 
 ```kotlin
-dependencies {
-    classpath("com.google.gms:google-services:4.6.0")
+buildscript {
+    dependencies {
+        classpath("com.google.gms:google-services:4.6.0")
+    }
+}
+
+allprojects {
+    repositories {
+        maven("https://clowk-in.github.io/1billion-kotlin") { content { includeGroup("in.clowk") } }
+    }
 }
 ```
+
+Add these lines to the blocks that are there: do not replace them.
 
 And in `src-tauri/gen/android/app/build.gradle.kts`:
 
